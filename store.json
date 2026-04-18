@@ -1,0 +1,33 @@
+{
+  "users": [
+    {
+      "id": "07960549-ca76-41ff-bf61-3caa9cbd6414",
+      "name": "Test User",
+      "email": "test@example.com",
+      "passwordHash": "17f84751ce5f177453c3db14778f2c77d561706ab851217c905138ac604e4736efb61b2fe971fcd38ced6c97f6b7bfac9d726f14f8f507a8eedb9d4e6373eec2",
+      "passwordSalt": "88a748440df611c64fba45157e085f51",
+      "createdAt": "2026-04-18T03:47:40.036Z",
+      "workouts": {
+        "completedDays": {
+          "day1": true
+        },
+        "history": [
+          {
+            "id": "5c732b43-2ae5-4bf4-8860-3b25d1b2da65",
+            "dayId": "day1",
+            "lift": "Bench Press",
+            "workoutDate": "2026-04-18",
+            "sets": "4",
+            "reps": "8",
+            "weight": "80",
+            "notes": "Strong session",
+            "accessories": [
+              "Cable Fly"
+            ],
+            "createdAt": "2026-04-18T03:47:52.412Z"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iron Pulse Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-orb orb-left"></div>
+  <div class="background-orb orb-right"></div>
+
+  <main class="app-shell">
+    <section id="authSection" class="auth-shell">
+      <div class="auth-card auth-intro">
+        <p class="eyebrow">Shared Strength Tracker</p>
+        <h1>Iron Pulse</h1>
+        <p class="hero-text">
+          Create your own account and keep your workouts separate from your friends. Every login gets its own saved history and export.
+        </p>
+        <div class="auth-points">
+          <div class="stat-card">
+            <span class="stat-label">Accounts</span>
+            <strong>Separate per user</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Workout Data</span>
+            <strong>Saved on server</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Export</span>
+            <strong>Excel-ready CSV</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card auth-forms">
+        <div class="auth-tabs">
+          <button id="showLoginButton" class="ghost-button active-tab" type="button">Sign In</button>
+          <button id="showSignupButton" class="ghost-button" type="button">Create Account</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            Email
+            <input id="loginEmail" type="email" placeholder="you@example.com" required>
+          </label>
+
+          <label>
+            Password
+            <input id="loginPassword" type="password" placeholder="Enter password" required>
+          </label>
+
+          <button class="primary-button" type="submit">Sign In</button>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden-panel">
+          <label>
+            Name
+            <input id="signupName" type="text" placeholder="Your name" required>
+          </label>
+
+          <label>
+            Email
+            <input id="signupEmail" type="email" placeholder="you@example.com" required>
+          </label>
+
+          <label>
+            Password
+            <input id="signupPassword" type="password" placeholder="Create password" minlength="6" required>
+          </label>
+
+          <button class="primary-button" type="submit">Create Account</button>
+        </form>
+
+        <p id="authMessage" class="auth-message"></p>
+      </div>
+    </section>
+
+    <section id="appSection" class="app-content hidden-panel">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Logged In</p>
+          <h2 id="userGreeting">Welcome</h2>
+        </div>
+        <div class="header-actions">
+          <span id="userEmailPill" class="badge user-pill"></span>
+          <button id="logoutButton" class="ghost-button" type="button">Logout</button>
+        </div>
+      </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">6 Day Strength Split</p>
+        <h1>Iron Pulse</h1>
+        <p class="hero-text">
+          Track your lifts, stay consistent through all 6 training days, and keep your weekly strength work locked in.
+        </p>
+
+        <div class="hero-stats">
+          <article class="stat-card">
+            <span class="stat-label">Weekly Goal</span>
+            <strong id="weeklyGoal">6 sessions</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Completed</span>
+            <strong id="completedCount">0 / 6</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Completion</span>
+            <strong id="completionRate">0%</strong>
+          </article>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="panel-glow"></div>
+        <h2>This Week</h2>
+        <div class="progress-ring-wrap">
+          <div class="progress-ring">
+            <div class="progress-ring-inner">
+              <span id="ringValue">0%</span>
+            </div>
+          </div>
+        </div>
+        <p id="motivationText" class="motivation-text">Start strong. Log your first session today.</p>
+      </aside>
+    </section>
+
+    <section class="tracker-layout">
+      <div class="workout-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Weekly Schedule</p>
+            <h2>Training Days</h2>
+          </div>
+          <div class="header-actions">
+            <button id="exportExcelButton" class="ghost-button" type="button">Export to Excel</button>
+            <button id="resetWeekButton" class="secondary-button" type="button">Reset Week</button>
+          </div>
+        </div>
+
+        <div id="daysGrid" class="days-grid"></div>
+      </div>
+
+      <div class="log-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Session Logger</p>
+            <h2>Today's Numbers</h2>
+          </div>
+        </div>
+
+        <form id="logForm" class="log-form">
+          <label>
+            Training Day
+            <select id="daySelect" required></select>
+          </label>
+
+          <label>
+            Main Lift
+            <select id="liftSelect" required></select>
+          </label>
+
+          <label id="customLiftLabel" class="hidden-field">
+            Custom Exercise
+            <input id="customLiftInput" type="text" placeholder="Dumbbell Press">
+          </label>
+
+          <div class="accessory-group">
+            <span class="accessory-title">Extra Exercises</span>
+            <div id="accessoryList" class="accessory-list"></div>
+          </div>
+
+          <label>
+            Workout Date
+            <input id="dateInput" type="date" required>
+          </label>
+
+          <div class="inline-fields">
+            <label>
+              Sets
+              <input id="setsInput" type="number" min="1" max="12" value="4" required>
+            </label>
+
+            <label>
+              Reps
+              <input id="repsInput" type="number" min="1" max="30" value="8" required>
+            </label>
+          </div>
+
+          <label>
+            Weight (kg)
+            <input id="weightInput" type="number" min="0" step="0.5" placeholder="80" required>
+          </label>
+
+          <label>
+            Notes
+            <textarea id="notesInput" rows="4" placeholder="Felt explosive on top sets."></textarea>
+          </label>
+
+          <button class="primary-button" type="submit">Save Session</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="history-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Recent Work</p>
+          <h2>Lift History</h2>
+        </div>
+      </div>
+      <p class="history-note">
+        Your workouts are saved to your account on this site. Use Export to Excel anytime to download your workout history.
+      </p>
+      <div id="historyList" class="history-list"></div>
+    </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

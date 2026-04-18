@@ -1,0 +1,21 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/auth/:action"
+  to = "/.netlify/functions/auth-:action"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/workouts"
+  to = "/.netlify/functions/workouts"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/workouts/:action"
+  to = "/.netlify/functions/workouts-:action"
+  status = 200
+  force = true
